@@ -1,0 +1,274 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * CASSLIM-OS terminal theme
+ * ------------------------------------------------------------------
+ * The whole UI is a monochrome phosphor CRT. Every colour is derived
+ * from a single phosphor hue (--ph-h / --ph-c) so switching between
+ * green, amber and white is just a matter of swapping two numbers.
+ *
+ * Fixedsys is a bitmap font drawn on a 16px grid, so the type scale is
+ * locked to multiples of 16px to keep glyphs pixel-crisp. Hierarchy
+ * comes from colour, glow, case and inverse video instead of size.
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-fixedsys), ui-monospace, monospace;
+  --font-mono: var(--font-fixedsys), ui-monospace, monospace;
+  --font-heading: var(--font-fixedsys), ui-monospace, monospace;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-phosphor: var(--phosphor);
+  --color-phosphor-dim: var(--phosphor-dim);
+  --color-phosphor-faint: var(--phosphor-faint);
+
+  /* Square corners everywhere: CRTs don't do border-radius. */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+
+  /* 16px grid type scale (see note at top of file). */
+  --text-xs: 1rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.25rem;
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.25rem;
+  --text-xl: 2rem;
+  --text-xl--line-height: 2.5rem;
+  --text-2xl: 2rem;
+  --text-2xl--line-height: 2.5rem;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 2.5rem;
+  --text-4xl: 3rem;
+  --text-4xl--line-height: 3.5rem;
+  --text-5xl: 4rem;
+  --text-5xl--line-height: 4.5rem;
+}
+
+:root {
+  /* Phosphor hue + chroma (green P1 by default). */
+  --ph-h: 145;
+  --ph-c: 0.22;
+
+  --phosphor: oklch(0.86 var(--ph-c) var(--ph-h));
+  --phosphor-dim: oklch(0.62 calc(var(--ph-c) * 0.75) var(--ph-h));
+  --phosphor-faint: oklch(0.36 calc(var(--ph-c) * 0.5) var(--ph-h));
+  --glow: oklch(0.86 var(--ph-c) var(--ph-h) / 0.55);
+
+  --background: oklch(0.13 calc(var(--ph-c) * 0.12) var(--ph-h));
+  --foreground: var(--phosphor);
+  --card: oklch(0.16 calc(var(--ph-c) * 0.15) var(--ph-h));
+  --card-foreground: var(--phosphor);
+  --popover: var(--card);
+  --popover-foreground: var(--phosphor);
+  --primary: var(--phosphor);
+  --primary-foreground: var(--background);
+  --secondary: oklch(0.22 calc(var(--ph-c) * 0.25) var(--ph-h));
+  --secondary-foreground: var(--phosphor);
+  --muted: oklch(0.2 calc(var(--ph-c) * 0.2) var(--ph-h));
+  --muted-foreground: var(--phosphor-dim);
+  --accent: oklch(0.24 calc(var(--ph-c) * 0.3) var(--ph-h));
+  --accent-foreground: var(--phosphor);
+  --destructive: oklch(0.7 0.2 28);
+  --border: var(--phosphor-faint);
+  --input: var(--phosphor-faint);
+  --ring: var(--phosphor-dim);
+  --radius: 0px;
+
+  color-scheme: dark;
+}
+
+:root[data-phosphor="amber"] {
+  --ph-h: 70;
+  --ph-c: 0.17;
+}
+
+:root[data-phosphor="white"] {
+  --ph-h: 250;
+  --ph-c: 0.02;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-mono;
+    font-size: 16px;
+    /* Fixedsys has a single weight; never fake bold/italic. */
+    font-synthesis: none;
+    /* Keep the bitmap font crisp. */
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: grayscale;
+    font-smooth: never;
+  }
+  body {
+    @apply bg-background text-foreground;
+    text-shadow: 0 0 6px var(--glow);
+  }
+  ::selection {
+    background: var(--phosphor);
+    color: var(--background);
+    text-shadow: none;
+  }
+  a {
+    text-underline-offset: 4px;
+  }
+  :focus-visible {
+    outline: 2px dashed var(--phosphor);
+    outline-offset: 2px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* CRT effects                                                         */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  /* Horizontal scanlines + subtle RGB grille, layered over everything. */
+  .crt-scanlines {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        oklch(0 0 0 / 0.28) 3px,
+        transparent 4px
+      );
+    mix-blend-mode: multiply;
+  }
+
+  /* Dark rounded vignette like the curved glass of a tube. */
+  .crt-vignette {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 51;
+    background: radial-gradient(
+      ellipse at center,
+      transparent 55%,
+      oklch(0 0 0 / 0.55) 100%
+    );
+  }
+
+  /* A faint bright band that rolls down the screen. */
+  .crt-rollbar {
+    pointer-events: none;
+    position: fixed;
+    inset-inline: 0;
+    top: -20%;
+    height: 20%;
+    z-index: 52;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      oklch(1 0 0 / 0.025),
+      transparent
+    );
+    animation: crt-roll 9s linear infinite;
+  }
+
+  .crt-flicker {
+    animation: crt-flicker 6s steps(1) infinite;
+  }
+
+  .cursor-block::after {
+    content: "";
+    display: inline-block;
+    width: 0.6em;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: -0.12em;
+    background: var(--phosphor);
+    box-shadow: 0 0 8px var(--glow);
+    animation: cursor-blink 1s steps(1) infinite;
+  }
+
+  /* Box drawn with a double border, like DOS dialog windows. */
+  .tty-window {
+    border: 3px double var(--phosphor-dim);
+    background: color-mix(in oklch, var(--card) 80%, transparent);
+  }
+}
+
+/* Declared as utilities so they work with variants (hover:, focus:, sm:). */
+@utility glow-strong {
+  text-shadow:
+    0 0 4px var(--glow),
+    0 0 14px var(--glow);
+}
+
+/* Inverse video, the classic terminal highlight. */
+@utility inverse {
+  background: var(--phosphor);
+  color: var(--background);
+  text-shadow: none;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes crt-roll {
+  to {
+    transform: translateY(600%);
+  }
+}
+
+@keyframes crt-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  41% {
+    opacity: 0.96;
+  }
+  42% {
+    opacity: 1;
+  }
+  77% {
+    opacity: 0.98;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-rollbar,
+  .crt-flicker,
+  .cursor-block::after {
+    animation: none;
+  }
+}

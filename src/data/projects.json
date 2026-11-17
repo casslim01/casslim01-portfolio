@@ -1,0 +1,35 @@
+[
+  {
+    "id": "terminal-portfolio",
+    "title": "terminal-portfolio",
+    "summary": "This site. A retro CRT-styled developer portfolio built with Next.js, shadcn/ui and Appwrite.",
+    "tech": ["Next.js", "TypeScript", "Tailwind", "Appwrite"],
+    "repoUrl": "https://github.com/casslim01/casslim01-portfolio",
+    "year": 2026,
+    "featured": true
+  },
+  {
+    "id": "project-alpha",
+    "title": "project-alpha",
+    "summary": "TODO: A short, punchy description of a project you're proud of.",
+    "tech": ["React", "Node.js"],
+    "year": 2026,
+    "featured": true
+  },
+  {
+    "id": "project-beta",
+    "title": "project-beta",
+    "summary": "TODO: What problem did it solve? What did you learn?",
+    "tech": ["Python", "PostgreSQL"],
+    "year": 2025,
+    "featured": false
+  },
+  {
+    "id": "project-gamma",
+    "title": "project-gamma",
+    "summary": "TODO: Link a repo or live demo so visitors can poke at it.",
+    "tech": ["TypeScript", "Docker"],
+    "year": 2025,
+    "featured": false
+  }
+]
