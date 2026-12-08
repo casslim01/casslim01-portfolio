@@ -1,44 +1,51 @@
 import type { Metadata } from "next";
 
 import { PageHeader } from "@/components/terminal/page-header";
-import { site } from "@/lib/site";
-
-import { ContactForm } from "./contact-form";
+import { links } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Contact" };
+
+function isExternal(href: string) {
+  return /^https?:\/\//.test(href);
+}
 
 export default function ContactPage() {
   return (
     <>
       <PageHeader
-        command="./transmit --to=me"
+        command="cat ~/.contacts"
         title="Contact"
-        description="Send a message straight into my inbox. I usually reply within a few days."
+        description="The best places to find me. Select a link to open it."
       />
 
-      <div className="grid gap-10 md:grid-cols-[1fr_auto]">
-        <ContactForm />
+      <ul className="max-w-2xl space-y-2">
+        {links.map((link, i) => (
+          <li key={link.href}>
+            <a
+              href={link.href}
+              {...(isExternal(link.href) && { target: "_blank", rel: "noreferrer" })}
+              className="group flex items-baseline gap-3 border border-phosphor-faint px-3 py-2 hover:inverse focus-visible:inverse"
+            >
+              <span className="text-muted-foreground group-hover:text-inherit group-focus-visible:text-inherit">
+                [{String(i + 1).padStart(2, "0")}]
+              </span>
+              <span className="shrink-0">{link.label}</span>
+              <span
+                aria-hidden
+                className="min-w-4 flex-1 overflow-hidden whitespace-nowrap text-phosphor-faint group-hover:text-inherit group-focus-visible:text-inherit"
+              >
+                {".".repeat(80)}
+              </span>
+              <span className="truncate">{link.handle}</span>
+              <span aria-hidden>{isExternal(link.href) ? "↗" : "→"}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
 
-        <aside className="space-y-2" aria-label="Elsewhere">
-          <p className="inverse inline-block px-1">ELSEWHERE</p>
-          <ul className="space-y-1">
-            {site.email && (
-              <li>
-                <a href={`mailto:${site.email}`} className="underline hover:inverse">
-                  mail://{site.email}
-                </a>
-              </li>
-            )}
-            {site.links.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} target="_blank" rel="noreferrer" className="underline hover:inverse">
-                  &gt; {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </aside>
-      </div>
+      <p className="mt-8 text-muted-foreground">
+        -- {links.length} entries --<span className="cursor-block" />
+      </p>
     </>
   );
 }

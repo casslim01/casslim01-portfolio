@@ -12,7 +12,6 @@ export const appwriteConfig = {
   databaseId: process.env.APPWRITE_DATABASE_ID || "portfolio",
   tables: {
     projects: "projects",
-    messages: "messages",
   },
 } as const;
 

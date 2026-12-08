@@ -10,17 +10,31 @@ export const site = {
   role: "Software Developer",
   tagline: "Building things for the web, one keystroke at a time.",
   location: "TODO: City, Country",
-  // Leave email empty to hide it; the contact form works without it.
-  email: "",
   os: {
     name: "CASSLIM-OS",
     version: "1.0.0",
   },
-  links: [
-    { label: "github", href: "https://github.com/casslim01" },
-    { label: "linkedin", href: "https://www.linkedin.com/in/TODO" },
-  ],
 } as const;
+
+export type SiteLink = {
+  label: string;
+  href: string;
+  /** Short text shown next to the label, e.g. your username. */
+  handle: string;
+};
+
+/**
+ * Links shown on the Contact page, in order. Add, remove or reorder freely.
+ * TODO: fill in your real profiles and delete any you don't use.
+ */
+export const links: SiteLink[] = [
+  { label: "GITHUB", href: "https://github.com/casslim01", handle: "@casslim01" },
+  { label: "LINKEDIN", href: "https://www.linkedin.com/in/TODO", handle: "in/TODO" },
+  { label: "EMAIL", href: "mailto:TODO@example.com", handle: "TODO@example.com" },
+  { label: "X / TWITTER", href: "https://x.com/TODO", handle: "@TODO" },
+  // To link a resume, put resume.pdf in /public and uncomment:
+  // { label: "RESUME", href: "/resume.pdf", handle: "resume.pdf" },
+];
 
 /** Main navigation. `key` is the keyboard shortcut shown in the menu. */
 export const nav = [

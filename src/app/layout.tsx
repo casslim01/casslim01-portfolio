@@ -5,7 +5,6 @@ import localFont from "next/font/local";
 import { NavMenu } from "@/components/terminal/nav-menu";
 import { phosphorInitScript } from "@/components/terminal/phosphor";
 import { StatusBar } from "@/components/terminal/status-bar";
-import { Toaster } from "@/components/ui/sonner";
 import { site } from "@/lib/site";
 
 import "./globals.css";
@@ -72,7 +71,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div aria-hidden className="crt-scanlines" />
         <div aria-hidden className="crt-vignette" />
         <div aria-hidden className="crt-rollbar" />
-        <Toaster theme="dark" position="bottom-right" />
       </body>
     </html>
   );

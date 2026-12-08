@@ -3,8 +3,8 @@
  *
  *   npm run appwrite:setup
  *
- * Creates the database, the `projects` and `messages` tables with their
- * columns, then seeds `projects` with the placeholder rows from
+ * Creates the database and the `projects` table with its columns, then
+ * seeds it with the placeholder rows from
  * src/data/projects.json if the table is empty. Anything that already
  * exists is left untouched.
  *
@@ -51,40 +51,43 @@ const TABLES = [
       { key: "order", type: "integer", required: false, default: 0 },
     ],
   },
-  {
-    tableId: "messages",
-    name: "Contact messages",
-    columns: [
-      { key: "name", type: "varchar", size: 100, required: true },
-      { key: "email", type: "email", required: true },
-      { key: "message", type: "text", required: true },
-      { key: "read", type: "boolean", required: false, default: false },
-    ],
-  },
 ];
 
-const isConflict = (e) => e?.code === 409;
+const isNotFound = (e) => e?.code === 404;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function ensureDatabase() {
+/**
+ * Returns true if `get()` finds the resource, false on 404.
+ * We check before creating because plan-limit errors (e.g. the Free plan's
+ * one-database cap) are returned instead of 409 for resources that exist.
+ */
+async function exists(get) {
   try {
-    await db.create({ databaseId, name: "Portfolio" });
-    console.log(`✓ Created database "${databaseId}"`);
+    await get();
+    return true;
   } catch (e) {
-    if (!isConflict(e)) throw e;
-    console.log(`• Database "${databaseId}" already exists`);
+    if (isNotFound(e)) return false;
+    throw e;
   }
 }
 
-async function ensureTable({ tableId, name, columns }) {
-  try {
-    // No permissions: only the server (API key) can read or write.
-    await db.createTable({ databaseId, tableId, name, permissions: [], rowSecurity: false, columns });
-    console.log(`✓ Created table "${tableId}" with ${columns.length} columns`);
-  } catch (e) {
-    if (!isConflict(e)) throw e;
-    console.log(`• Table "${tableId}" already exists`);
+async function ensureDatabase() {
+  if (await exists(() => db.get({ databaseId }))) {
+    console.log(`• Database "${databaseId}" already exists`);
+    return;
   }
+  await db.create({ databaseId, name: "Portfolio" });
+  console.log(`✓ Created database "${databaseId}"`);
+}
+
+async function ensureTable({ tableId, name, columns }) {
+  if (await exists(() => db.getTable({ databaseId, tableId }))) {
+    console.log(`• Table "${tableId}" already exists`);
+    return;
+  }
+  // No permissions: only the server (API key) can read or write.
+  await db.createTable({ databaseId, tableId, name, permissions: [], rowSecurity: false, columns });
+  console.log(`✓ Created table "${tableId}" with ${columns.length} columns`);
 }
 
 /** Columns are created asynchronously; wait until they're usable. */
