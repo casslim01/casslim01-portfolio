@@ -10,7 +10,7 @@ A retro CRT terminal-style developer portfolio, set in the Fixedsys typeface.
 - **Phosphor themes:** green, amber and white, switchable from the status bar or the `theme` command, and remembered between visits.
 - **CRT effects:** scanlines, vignette, a rolling refresh bar, flicker and glow. Motion is disabled for users who prefer reduced motion.
 - **Keyboard navigation:** press `1`-`6` anywhere to jump between pages.
-- **Appwrite backend:** projects are loaded from an Appwrite table, cached for an hour. Contact form messages are stored in Appwrite through a server action.
+- **Appwrite backend:** projects are loaded from an Appwrite table and cached for an hour.
 - Works without Appwrite: placeholder data is used until you connect it.
 
 ## Pages
@@ -22,7 +22,7 @@ A retro CRT terminal-style developer portfolio, set in the Fixedsys typeface.
 | `/projects`   | Project cards (from Appwrite or placeholder) |
 | `/experience` | Work and education timeline                  |
 | `/skills`     | Skills shown as ASCII meters                 |
-| `/contact`    | Contact form → Appwrite `messages` table     |
+| `/contact`    | Links: GitHub, LinkedIn, email, etc.         |
 
 ## Getting started
 
@@ -48,18 +48,23 @@ Open http://localhost:3000.
    npm run appwrite:setup
    ```
 
-   This creates the `portfolio` database, plus the `projects` and `messages` tables with their columns, and seeds the placeholder projects. It's safe to run again: anything that already exists is left alone.
+   This creates the `portfolio` database and the `projects` table with its columns, then seeds the placeholder projects. It's safe to run again: anything that already exists is left alone.
+
+### Weekly keep-alive
+
+`.github/workflows/appwrite-keepalive.yml` runs `npm run appwrite:ping` every Monday at 03:00 UTC. The ping makes a small database read so the Appwrite project registers activity. You can also run it by hand from the **Actions** tab. It reads the repo secrets `APPWRITE_ENDPOINT`, `APPWRITE_PROJECT_ID` and `APPWRITE_API_KEY`.
+
+> GitHub pauses scheduled workflows in repos with no commits for 60 days and sends you an email when it does. Re-enable the workflow from the Actions tab if that happens.
 
 All Appwrite calls run on the server with the API key. The tables have no public permissions, and the key is never sent to the browser.
 
 ### Schema
 
 **projects:** `title`, `summary`, `tech[]`, `repoUrl`, `liveUrl`, `year`, `featured`, `order`
-**messages:** `name`, `email`, `message`, `read`
 
 ## Customising
 
-- `src/lib/site.ts`: name, role, tagline, links and navigation.
+- `src/lib/site.ts`: name, role, tagline, navigation, and the links on the Contact page.
 - `src/data/projects.json`: placeholder and seed projects.
 - `src/app/*/page.tsx`: page copy (search for `TODO`).
 - `src/app/globals.css`: theme colours and CRT effects. Each phosphor is defined by a hue and chroma pair.
@@ -74,6 +79,7 @@ All Appwrite calls run on the server with the API key. The tables have no public
 | `npm run lint`           | ESLint                              |
 | `npm run typecheck`      | TypeScript check                    |
 | `npm run appwrite:setup` | Create and seed the Appwrite tables |
+| `npm run appwrite:ping`  | Check the Appwrite connection       |
 
 ## Credits
 
