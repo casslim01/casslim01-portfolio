@@ -29,9 +29,12 @@ export type SiteLink = {
  */
 export const links: SiteLink[] = [
   { label: "GITHUB", href: "https://github.com/casslim01", handle: "@casslim01" },
-  { label: "LINKEDIN", href: "https://www.linkedin.com/in/TODO", handle: "in/TODO" },
-  { label: "EMAIL", href: "mailto:TODO@example.com", handle: "TODO@example.com" },
-  { label: "X / TWITTER", href: "https://x.com/TODO", handle: "@TODO" },
+  {
+    label: "LINKEDIN",
+    href: "https://www.linkedin.com/in/cassler-winn-lim-a2b758234/",
+    handle: "in/cassler-winn-lim",
+  },
+  { label: "EMAIL", href: "mailto:cassler.lim01@gmail.com", handle: "cassler.lim01@gmail.com" },
   // To link a resume, put resume.pdf in /public and uncomment:
   // { label: "RESUME", href: "/resume.pdf", handle: "resume.pdf" },
 ];
